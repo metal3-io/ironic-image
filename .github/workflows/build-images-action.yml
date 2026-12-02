@@ -73,6 +73,8 @@ jobs:
     with:
       image-name: 'sushy-tools'
       dockerfile-directory: resources/sushy-tools
+      multiPlatform: true
+      platform: 'linux/amd64,linux/arm64'
       pushImage: true
       generate-sbom: true
       sign-image: true
