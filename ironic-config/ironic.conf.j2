@@ -233,6 +233,8 @@ transport_url = fake://
 
 [sensor_data]
 send_sensor_data = {{ env.SEND_SENSOR_DATA }}
+# NOTE(iurygregory): async sensor data collection is our default
+enable_async_collection = true
 # NOTE(TheJulia): Do not lower this value below 120 seconds.
 # Power state is checked every 60 seconds and BMC activity should
 # be avoided more often than once every sixty seconds.
