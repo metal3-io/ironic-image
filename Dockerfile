@@ -65,7 +65,7 @@ RUN IRONIC_PKG_LIST=/tmp/ironic-deps-list /bin/build-wheels.sh
 FROM python-build-base AS ironic-wheel-builder
 
 ARG UPPER_CONSTRAINTS_FILE=upper-constraints.txt
-ARG IRONIC_SOURCE=ffa23a5faa547370931c2c7771ef0f061061bd37 # stable/2026.2
+ARG IRONIC_SOURCE=1ad67cd464db1966e96d70a770e9788c09a7b14b # stable/2026.2
 ARG OPENSTACK_REQUIREMENTS_SOURCE
 ARG SUSHY_SOURCE
 ARG NGS_SOURCE=12eb68ab33a494e2306bbda252919fd60b4bdf7a # stable/2026.2
