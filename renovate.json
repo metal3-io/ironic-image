@@ -55,6 +55,12 @@
       "changelogUrl": "https://github.com/openstack/networking-generic-switch/compare/{{currentDigest}}..{{newDigest}}"
     },
     {
+      "description": "Add changelog compare link for sushy-tools digest updates",
+      "matchDepNames": ["sushy-tools"],
+      "matchUpdateTypes": ["digest"],
+      "changelogUrl": "https://github.com/openstack/sushy-tools/compare/{{currentDigest}}..{{newDigest}}"
+    },
+    {
       "matchDepNames": [
         "pip",
         "setuptools"
@@ -65,15 +71,28 @@
       "matchBaseBranches": [
         "main"
       ],
-      "matchDepNames": [
-        "openstack-ironic",
-        "networking-generic-switch",
-        "openstack-requirements"
+      "matchManagers": [
+        "custom.regex"
       ],
-      "groupName": "openstack master sources"
+      "groupName": "image dependencies",
+      "separateMajorMinor": false
     }
   ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^resources/sushy-tools/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ARG SUSHY_TOOLS_VERSION=(?<currentDigest>[a-f0-9]{40})\\s+#\\s*(?<currentValue>[^\\n]+)"
+      ],
+      "datasourceTemplate": "git-refs",
+      "depNameTemplate": "sushy-tools",
+      "packageNameTemplate": "https://github.com/openstack/sushy-tools.git",
+      "versioningTemplate": "loose",
+      "autoReplaceStringTemplate": "ARG SUSHY_TOOLS_VERSION={{#if newDigest}}{{{newDigest}}}{{else}}{{{newValue}}}{{/if}} # {{{currentValue}}}"
+    },
     {
       "customType": "regex",
       "managerFilePatterns": [
