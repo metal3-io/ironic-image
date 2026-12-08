@@ -5,6 +5,11 @@ set -euxo pipefail
 # shellcheck disable=SC1091
 . /bin/python-config.sh
 
+# Allow enough thread stack space for driver imports with Python 3.14 on CS10.
+if [[ "${ID}" == centos ]] && [[ "${VERSION_ID%%.*}" == 10 ]] && [[ "${PYTHON_VERSION}" == 3.14 ]]; then
+    export IRONIC_THREAD_STACK_SIZE="${IRONIC_THREAD_STACK_SIZE:-262144}"
+fi
+
 # Export IRONIC_IP to avoid needing to lean on IRONIC_URL_HOST for consumption in
 # e.g. dnsmasq configuration
 export IRONIC_IP="${IRONIC_IP:-}"

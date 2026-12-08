@@ -112,6 +112,10 @@ functionality:
 - `IRONIC_CONDUCTOR_HOST` - Host name of the current conductor (only makes
    sense to change for a multinode setup). Defaults to the IP address used
    for provisioning.
+- `IRONIC_THREAD_STACK_SIZE` - Native thread stack size in bytes. Defaults to
+   `262144` (256 KiB) on CentOS Stream 10 with Python 3.14 to allow driver
+   imports; other combinations retain Ironic's upstream default. An explicit
+   value overrides this default.
 - `IRONIC_EXTERNAL_IP` - Optional external IP if Ironic is not accessible on
   `PROVISIONING_IP`.
 - `IRONIC_EXTERNAL_CALLBACK_URL` - Override Ironic's external callback URL.
