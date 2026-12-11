@@ -56,3 +56,31 @@ jobs:
           BASE_IMAGE=${{ steps.base-image.outputs.base_image }}
         cache-from: type=gha,scope=${{ matrix.centos_version }}
         cache-to: type=gha,mode=max,scope=${{ matrix.centos_version }}
+  build-sushy-tools:
+    if: github.repository == 'metal3-io/ironic-image'
+    runs-on: ${{ matrix.platform == 'linux/amd64' && 'ubuntu-latest' || matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm'}}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+        - linux/amd64
+        - linux/arm64
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+    - name: Build sushy-tools image
+      uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+      with:
+        context: resources/sushy-tools
+        push: false
+        tags: sushy-tools:pr
+        platforms: ${{ matrix.platform }}
+        cache-from: type=gha,scope=sushy-tools-${{ matrix.platform }}
+        cache-to: type=gha,mode=max,scope=sushy-tools-${{ matrix.platform }}
