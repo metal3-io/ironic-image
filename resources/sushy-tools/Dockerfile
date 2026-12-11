@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.vendor="Metal3-io"
 
 # Use a commit hash for merged changes or things like refs/changes/34/988434/1
 # for in-progress gerrit reviews. Tags should work as well.
-ARG SUSHY_TOOLS_VERSION="3b57e7a224804dd892b9d107d39e4b8b21ee975a"
+ARG SUSHY_TOOLS_VERSION=8e847ff1cf9b5237ee6917cf86617db25230936e # master
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
