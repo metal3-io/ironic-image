@@ -170,6 +170,11 @@ will:
 1. Fall back to generic `ironic-python-agent.kernel` and
    `ironic-python-agent.initramfs`
 
+The generic images (or `DEPLOY_KERNEL_URL` and `DEPLOY_RAMDISK_URL`, if set)
+are assumed to match the architecture of the host that runs the container. If
+other architectures have their own images and the host architecture does not,
+the generic images are used for the host architecture.
+
 **Example configurations:**
 
 Single architecture (explicit):
@@ -198,8 +203,9 @@ Multiple architectures (auto-detected from files):
 ```
 
 **Note:** The iPXE boot script uses the machine's `${buildarch}` variable to
-select the appropriate architecture. If an architecture-specific image is not
-available, it falls back to the default IPA images.
+select the appropriate architecture. The default IPA images are only used for
+the architecture of the host, as described above, and for machines that are
+neither `x86_64` nor `arm64`.
 
 ### IPA Boot Parameters
 
