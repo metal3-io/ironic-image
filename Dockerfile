@@ -2,7 +2,7 @@ ARG BASE_IMAGE=quay.io/centos/centos:stream9-minimal
 ARG IPXE_BINARIES_IMAGE=quay.io/metal3-io/ipxe-binaries@sha256:83462d6bbe52d95aa5c353ff0035b35e26f376f8fd104264660835794082cfa7 # iPXE commit d0ea2b1bb8f78b219f74424d435b92ff8aa0ea8d
 
 # Python tooling versions - update these regularly
-ARG PIP_VERSION=26.3
+ARG PIP_VERSION=26.3.1
 ARG SETUPTOOLS_VERSION=84.2.1
 
 FROM $BASE_IMAGE AS ironic-builder
