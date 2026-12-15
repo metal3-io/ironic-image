@@ -1,13 +1,13 @@
 ARG BASE_IMAGE=quay.io/centos/centos:stream9-minimal
 # Optional override; python-config.sh derives the default from the selected base.
 ARG PYTHON_VERSION
-ARG IPXE_BINARIES_IMAGE=quay.io/metal3-io/ipxe-binaries@sha256:d3f7809ca409fadad2776424e0d8823023943b7465c5204b9e88496502003aaf # iPXE commit d0ea2b1bb8f78b219f74424d435b92ff8aa0ea8d
+ARG IPXE_BINARIES_IMAGE=quay.io/metal3-io/ipxe-binaries@sha256:83462d6bbe52d95aa5c353ff0035b35e26f376f8fd104264660835794082cfa7 # iPXE commit d0ea2b1bb8f78b219f74424d435b92ff8aa0ea8d
 
 # Python tooling versions - update these regularly
-ARG PIP_VERSION=26.3
+ARG PIP_VERSION=26.3.1
 ARG SETUPTOOLS_VERSION=84.2.1
 
-ARG OPENSTACK_REQUIREMENTS_SOURCE=2d48f14dea6a83a85f4fadca246843f92bc84211 # master
+ARG OPENSTACK_REQUIREMENTS_SOURCE=b3fc34903af6a6dfe0d5d0c977a1d15df9316d41 # master
 
 FROM $BASE_IMAGE AS ironic-builder
 
@@ -81,10 +81,10 @@ FROM python-build-base AS ironic-wheel-builder
 # base stage.
 ARG PYTHON_VERSION
 ARG UPPER_CONSTRAINTS_FILE=upper-constraints.txt
-ARG IRONIC_SOURCE=aadd3484c451f05594bfea8fb1402b7c12a173bc # master
+ARG IRONIC_SOURCE=c4454da88b3d214912701fa3886c624223221dcd # master
 ARG OPENSTACK_REQUIREMENTS_SOURCE
 ARG SUSHY_SOURCE
-ARG NGS_SOURCE=b979671b3dc7667f55a2aa306ac2c3d572ff2006 # master
+ARG NGS_SOURCE=8518a0e5cb4026e175339298df8ecb1ef1d99b72 # master
 ARG INSTALL_NGS=true
 ARG PIP_VERSION
 ARG SETUPTOOLS_VERSION
