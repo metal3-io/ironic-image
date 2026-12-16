@@ -326,6 +326,19 @@ detect_ipa_by_arch()
         DEPLOY_KERNEL_BY_ARCH+="${!kernel_var:+${IPA_ARCH}:${!kernel_var},}"
         DEPLOY_RAMDISK_BY_ARCH+="${!ramdisk_var:+${IPA_ARCH}:${!ramdisk_var},}"
     done
+    # The generic images are assumed to match the architecture of this host.
+    # When other architectures have their own images but this one does not,
+    # list the generic images for it, so that it is not left without an entry.
+    local host_arch
+    host_arch="$(uname -m)"
+    local host_kernel_var="DEPLOY_KERNEL_URL_${host_arch^^}"
+    local host_ramdisk_var="DEPLOY_RAMDISK_URL_${host_arch^^}"
+    if [[ -n "${DEPLOY_KERNEL_BY_ARCH}" ]] && [[ -n "${DEPLOY_RAMDISK_BY_ARCH}" ]] && \
+           [[ -z "${!host_kernel_var:-}" ]] && [[ -z "${!host_ramdisk_var:-}" ]] && \
+           [[ -n "${DEPLOY_KERNEL_URL:-}" ]] && [[ -n "${DEPLOY_RAMDISK_URL:-}" ]]; then
+        DEPLOY_KERNEL_BY_ARCH+="${host_arch}:${DEPLOY_KERNEL_URL},"
+        DEPLOY_RAMDISK_BY_ARCH+="${host_arch}:${DEPLOY_RAMDISK_URL},"
+    fi
     if [[ -n "${DEPLOY_KERNEL_BY_ARCH}" ]] && [[ -n "${DEPLOY_RAMDISK_BY_ARCH}" ]]; then
         export DEPLOY_KERNEL_BY_ARCH="${DEPLOY_KERNEL_BY_ARCH%?}"
         export DEPLOY_RAMDISK_BY_ARCH="${DEPLOY_RAMDISK_BY_ARCH%?}"
