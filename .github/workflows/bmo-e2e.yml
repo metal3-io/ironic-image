@@ -24,12 +24,9 @@ jobs:
       CONTAINER_RUNTIME: docker
       IRONIC_CUSTOM_IMAGE: ${{ matrix.image }}
       IRONIC_BASE_IMAGE: ${{ matrix.base_image }}
-      # NOTE(dtantsur): change this on stable branches to make sure the correct
-      # logic is used in IrSO.
-      IRONIC_CUSTOM_VERSION: latest
-      # Use BMO from the main branch to immediately benefit from new tests.
-      # Once branched, consider pinning to the next BMO version. Keep in mind
-      # that BMO pins IrSO, which must be compatible with IRONIC_CUSTOM_VERSION.
+      # Exercise Ironic 40.0 behavior with the compatible IrSO 0.13 integration.
+      IRONIC_CUSTOM_VERSION: "40.0"
+      # Follow BMO main to receive test fixes and compatible IrSO updates.
       BMO_VERSION: main
     steps:
     - name: Check docker version
