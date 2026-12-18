@@ -28,9 +28,8 @@ jobs:
       JUNIT_OUTPUT: /tmp/logs/report.xml
       IRONIC_CUSTOM_IMAGE: ${{ matrix.image }}
       IRONIC_BASE_IMAGE: ${{ matrix.base_image }}
-      # NOTE(dtantsur): change this on stable branches to make sure the correct
-      # logic is used in IrSO, and also that the tests are skipped properly.
-      IRONIC_CUSTOM_VERSION: latest
+      # Exercise Ironic 40.0 behavior and version-dependent test selection.
+      IRONIC_CUSTOM_VERSION: "40.0"
     steps:
     - name: Check docker version
       run: docker --version
@@ -41,6 +40,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: metal3-io/ironic-standalone-operator
+        ref: release-0.13
         path: ironic-standalone-operator
         persist-credentials: false
     - name: Calculate go version
