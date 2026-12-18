@@ -17,10 +17,8 @@ jobs:
       # NOTE(dtantsur): change this on stable branches to make sure the correct
       # logic is used in IrSO.
       IRONIC_CUSTOM_VERSION: '39.0'
-      # Use BMO from the main branch to immediately benefit from new tests.
-      # Once branched, consider pinning to the next BMO version. Keep in mind
-      # that BMO pins IrSO, which must be compatible with IRONIC_CUSTOM_VERSION.
-      BMO_VERSION: main
+      # Use a stable BMO branch whose IrSO version supports Ironic 39.0.
+      BMO_VERSION: release-0.15
     steps:
     - name: Check docker version
       run: docker --version
