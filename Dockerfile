@@ -58,7 +58,7 @@ RUN IRONIC_PKG_LIST=/tmp/ironic-deps-list /bin/build-wheels.sh
 FROM $BASE_IMAGE AS ironic-wheel-builder
 
 ARG UPPER_CONSTRAINTS_FILE=upper-constraints.txt
-ARG IRONIC_SOURCE=0db15b163fcd35d66dd31aad1fea8010ee8c990a # bugfix/37.0
+ARG IRONIC_SOURCE=2e121cd9982cec76462ef41e1d4d172ca1c370a9 # bugfix/37.0
 ARG SUSHY_SOURCE
 ARG NGS_SOURCE=e38d90a0b86d190644c7a8c48cd25a224f8a96b8 # stable/2026.1
 ARG INSTALL_NGS=true
